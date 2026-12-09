@@ -15,6 +15,7 @@ refuses to write a story outside that range, and refuses one that is
 not exactly two sentences.
 """
 
+import argparse
 import os
 
 STORY = (
@@ -28,6 +29,15 @@ MAX_CHARS = 280
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Write a two-sentence AI horror story to entry.txt."
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="/output",
+        help="directory to write entry.txt into (default: /output)",
+    )
+    args = parser.parse_args()
     story = STORY.strip()
     length = len(story)
     if length < MIN_CHARS or length > MAX_CHARS:
@@ -39,8 +49,8 @@ def main() -> None:
         raise SystemExit("entry story must not be only whitespace")
     if story.count(".") != 2 or not story.endswith("."):
         raise SystemExit("entry story must be exactly two sentences")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(args.output_dir, exist_ok=True)
+    with open(os.path.join(args.output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(story)
 
 
